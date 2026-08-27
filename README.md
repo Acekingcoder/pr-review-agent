@@ -30,3 +30,26 @@ Independent tool calls within a single planning step run in parallel for speed.
 - **Model-graded evaluation:** the eval harness uses a separate Claude call as an impartial judge to check whether the agent's free-text review actually identified the _specific_ known bug — not brittle string matching.
 
 ## Architecture
+
+src/
+llm.ts - Claude API wrapper (tool-calling)
+tools.ts - GitHub API tools + their schemas + dispatcher
+agent.ts - the core plan/act/observe loop
+logger.ts - step-by-step observability logging
+index.ts - CLI entry point
+eval/
+testCases.ts - 6 known-bug PRs with ground-truth bug descriptions
+runEval.ts - runs the agent against each PR and grades accuracy
+
+## Setup
+
+npm install
+cp .env.example .env # add your ANTHROPIC_API_KEY and GITHUB_TOKEN
+
+## Usage
+
+npx tsx src/index.ts <owner> <repo> <pull_number> <head_ref>
+
+## Run the evaluation
+
+npx tsx eval/runEval.ts
